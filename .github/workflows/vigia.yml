@@ -2,8 +2,11 @@ name: Vigía BOJA
 
 on:
   schedule:
-    # Todos los días a las 07:23 UTC (08:23 en invierno y 09:23 en verano, hora de Córdoba)
-    - cron: "23 7 * * *"
+    # Objetivo: 06:45 hora peninsular española, para tenerlo listo antes de las 07:00.
+    # GitHub solo admite UTC, así que hay dos entradas y el paso "Comprobar hora"
+    # descarta la que no corresponde según sea horario de verano o de invierno.
+    - cron: "45 4 * * *"   # 06:45 en verano (CEST, UTC+2)
+    - cron: "45 5 * * *"   # 06:45 en invierno (CET, UTC+1)
   workflow_dispatch:
     inputs:
       desde:
@@ -30,21 +33,38 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Comprobar hora (verano/invierno)
+        id: hora
+        env:
+          PROGRAMACION: ${{ github.event.schedule }}
+        run: |
+          desfase=$(TZ=Europe/Madrid date +%z)   # +0200 en verano, +0100 en invierno
+          seguir=true
+          if [ "$PROGRAMACION" = "45 4 * * *" ] && [ "$desfase" != "+0200" ]; then seguir=false; fi
+          if [ "$PROGRAMACION" = "45 5 * * *" ] && [ "$desfase" != "+0100" ]; then seguir=false; fi
+          echo "Desfase horario en Madrid: $desfase · ¿se ejecuta?: $seguir"
+          echo "seguir=$seguir" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
+        if: steps.hora.outputs.seguir == 'true'
 
       - uses: actions/setup-python@v5
+        if: steps.hora.outputs.seguir == 'true'
         with:
           python-version: "3.12"
 
       - name: Pruebas del filtro
+        if: steps.hora.outputs.seguir == 'true'
         run: python -m unittest discover tests
 
       - name: Crear etiqueta boja si no existe
+        if: steps.hora.outputs.seguir == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh label create boja --color 1f5f4a --description "Publicaciones del BOJA" 2>/dev/null || true
 
       - name: Consultar BOJA
+        if: steps.hora.outputs.seguir == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DESDE: ${{ inputs.desde }}
@@ -58,6 +78,7 @@ jobs:
           python vigia/boja.py "${args[@]}"
 
       - name: Guardar histórico
+        if: steps.hora.outputs.seguir == 'true'
         run: |
           git config user.name "vigia-boja[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

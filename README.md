@@ -13,7 +13,7 @@ resoluciones de concesión, reintegros y notificaciones. Lo que afecta a **Córd
 
 ## Cómo funciona
 
-1. GitHub Actions ejecuta `vigia/boja.py` todos los días (`.github/workflows/vigia.yml`).
+1. GitHub Actions ejecuta `vigia/boja.py` todos los días a las **06:45 hora peninsular** (verano e invierno), para tenerlo listo antes de las 07:00 (`.github/workflows/vigia.yml`).
 2. El script consulta la [API de datos abiertos del BOJA](https://datos.juntadeandalucia.es/api/v0/boja/openapi.json)
    desde la última fecha revisada (con 3 días de solape por si hay boletines extraordinarios).
 3. Se queda con las disposiciones de las dos consejerías que hablan de subvenciones, ayudas o incentivos,
