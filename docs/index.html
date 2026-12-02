@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigía BOJA Córdoba · Subvenciones</title>
+<link rel="alternate" type="application/rss+xml" title="Vigía BOJA Córdoba" href="feed.xml">
+<style>
+  :root {
+    --fondo: #f6f5f1; --papel: #ffffff; --tinta: #1d2420; --suave: #5d6660; --linea: #e2e0d8;
+    --acento: #1f5f4a; --acento-suave: #e3eee9;
+    --cor: #1f7a4f; --cor-bg: #dff1e7; --men: #9a6a00; --men-bg: #fbf0d4; --and: #56606a; --and-bg: #eceef0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #141816; --papel: #1c211e; --tinta: #e8ece9; --suave: #9aa39d; --linea: #2d3430;
+      --acento: #7cc4a5; --acento-suave: #1f3129;
+      --cor: #7fd3a6; --cor-bg: #173326; --men: #e5bd5c; --men-bg: #332a12; --and: #aab3bb; --and-bg: #262b30;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: var(--papel); border-bottom: 1px solid var(--linea); }
+  .envoltura { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header .envoltura { padding-top: 22px; padding-bottom: 18px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--suave); margin: 0; font-size: 14px; }
+  .sub a { color: var(--acento); }
+  .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0 0; }
+  .cifra { background: var(--fondo); border: 1px solid var(--linea); border-radius: 10px; padding: 10px 14px; }
+  .cifra b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .cifra span { color: var(--suave); font-size: 13px; }
+  .filtros { position: sticky; top: 0; z-index: 2; background: var(--fondo); padding: 14px 0 10px;
+    border-bottom: 1px solid var(--linea); }
+  .fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fila + .fila { margin-top: 8px; }
+  input[type=search], select { font: inherit; color: var(--tinta); background: var(--papel);
+    border: 1px solid var(--linea); border-radius: 8px; padding: 7px 10px; }
+  input[type=search] { flex: 1 1 260px; }
+  .chip { font: inherit; font-size: 13px; cursor: pointer; border: 1px solid var(--linea); background: var(--papel);
+    color: var(--tinta); border-radius: 999px; padding: 5px 12px; }
+  .chip[aria-pressed=true] { background: var(--acento); border-color: var(--acento); color: var(--papel); }
+  .contador { margin-left: auto; color: var(--suave); font-size: 13px; }
+  main { padding: 8px 0 60px; }
+  h2.dia { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave);
+    margin: 22px 0 8px; font-weight: 600; }
+  article { background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 16px;
+    margin-bottom: 10px; border-left: 4px solid var(--and); }
+  article.organo_cordoba { border-left-color: var(--cor); }
+  article.menciona_cordoba { border-left-color: var(--men); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--suave); }
+  .et { border-radius: 6px; padding: 1px 8px; font-weight: 600; font-size: 12px; }
+  .et.organo_cordoba { background: var(--cor-bg); color: var(--cor); }
+  .et.menciona_cordoba { background: var(--men-bg); color: var(--men); }
+  .et.andalucia { background: var(--and-bg); color: var(--and); }
+  .et.tipo { background: var(--acento-suave); color: var(--acento); }
+  .sumario { margin: 8px 0 6px; }
+  details { font-size: 13.5px; color: var(--suave); }
+  summary { cursor: pointer; }
+  .enlaces { display: flex; gap: 14px; font-size: 13.5px; margin-top: 6px; }
+  .enlaces a { color: var(--acento); font-weight: 600; text-decoration: none; }
+  .enlaces a:hover { text-decoration: underline; }
+  .vacio { text-align: center; color: var(--suave); padding: 50px 0; }
+  mark { background: var(--men-bg); color: inherit; border-radius: 3px; }
+  footer { color: var(--suave); font-size: 12.5px; padding: 0 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="envoltura">
+    <h1>Vigía BOJA Córdoba · Subvenciones</h1>
+    <p class="sub">Publicaciones del BOJA sobre subvenciones de las Consejerías de Empleo, Empresa y Trabajo Autónomo
+      y de Inteligencia Artificial, Desarrollo Digital y Administración Pública.
+      <span id="actualizado"></span> · <a href="feed.xml">RSS</a></p>
+    <div class="cifras" id="cifras"></div>
+  </div>
+</header>
+
+<div class="filtros">
+  <div class="envoltura">
+    <div class="fila">
+      <input type="search" id="q" placeholder="Buscar en sumarios (p. ej. EPES, autónomo, reintegro, BDNS…)" aria-label="Buscar">
+      <select id="consejeria" aria-label="Consejería"><option value="">Todas las consejerías</option></select>
+      <select id="tipo" aria-label="Tipo"><option value="">Todos los tipos</option></select>
+      <select id="periodo" aria-label="Periodo">
+        <option value="7">Últimos 7 días</option>
+        <option value="30" selected>Últimos 30 días</option>
+        <option value="90">Últimos 90 días</option>
+        <option value="365">Último año</option>
+        <option value="0">Todo el histórico</option>
+      </select>
+    </div>
+    <div class="fila" id="ambitos">
+      <button class="chip" data-ambito="" aria-pressed="true">Todo</button>
+      <button class="chip" data-ambito="cordoba" aria-pressed="false">Solo Córdoba</button>
+      <button class="chip" data-ambito="organo_cordoba" aria-pressed="false">Órgano en Córdoba</button>
+      <button class="chip" data-ambito="andalucia" aria-pressed="false">Resto de Andalucía</button>
+      <span class="contador" id="contador"></span>
+    </div>
+  </div>
+</div>
+
+<main class="envoltura" id="lista"><p class="vacio">Cargando…</p></main>
+
+<footer class="envoltura">
+  Datos: API de datos abiertos del BOJA (Junta de Andalucía). Clasificación automática por palabras clave:
+  comprueba siempre el texto oficial. «Órgano en Córdoba» = la dicta una Delegación Territorial o Dirección
+  Provincial en Córdoba; «Menciona Córdoba» = la provincia aparece en el texto.
+</footer>
+
+<script>
+const AMBITO = { organo_cordoba: "Órgano en Córdoba", menciona_cordoba: "Menciona Córdoba", andalucia: "Andalucía" };
+const estado = { datos: [], ambito: "" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sinTildes = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const fechaLarga = iso => new Date(iso + "T12:00:00").toLocaleDateString("es-ES",
+  { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const haceDias = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
+
+function resalta(texto, q) {
+  const t = esc(texto);
+  if (!q) return t;
+  const base = sinTildes(texto), i = base.indexOf(q);
+  if (i < 0) return t;
+  return esc(texto.slice(0, i)) + "<mark>" + esc(texto.slice(i, i + q.length)) + "</mark>" + esc(texto.slice(i + q.length));
+}
+
+function opciones(sel, valores) {
+  [...new Set(valores)].sort().forEach(v => sel.insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`));
+}
+
+function cifras() {
+  const d = estado.datos, desde7 = haceDias(7), desde30 = haceDias(30);
+  const cor = p => p.ambito !== "andalucia";
+  const items = [
+    [d.filter(p => p.fecha >= desde7).length, "en los últimos 7 días"],
+    [d.filter(p => p.fecha >= desde30 && cor(p)).length, "de Córdoba en 30 días"],
+    [d.filter(p => p.fecha >= desde30 && p.tipo === "Convocatoria").length, "convocatorias en 30 días"],
+    [d.length, "en el histórico"],
+  ];
+  $("cifras").innerHTML = items.map(([n, t]) => `<div class="cifra"><b>${n}</b><span>${t}</span></div>`).join("");
+}
+
+function pinta() {
+  const q = sinTildes($("q").value.trim());
+  const cons = $("consejeria").value, tipo = $("tipo").value, dias = +$("periodo").value;
+  const desde = dias ? haceDias(dias) : "";
+  const filtradas = estado.datos.filter(p =>
+    (!desde || p.fecha >= desde) &&
+    (!cons || p.consejeria === cons) &&
+    (!tipo || p.tipo === tipo) &&
+    (!estado.ambito || (estado.ambito === "cordoba" ? p.ambito !== "andalucia" : p.ambito === estado.ambito)) &&
+    (!q || sinTildes(p.sumario + " " + p.extracto + " " + p.bdns.join(" ") + " " + p.boletin).includes(q)));
+
+  $("contador").textContent = `${filtradas.length} publicaciones`;
+  if (!filtradas.length) {
+    $("lista").innerHTML = `<p class="vacio">No hay publicaciones con estos filtros.</p>`;
+    return;
+  }
+  let html = "", dia = "";
+  for (const p of filtradas) {
+    if (p.fecha !== dia) { dia = p.fecha; html += `<h2 class="dia">${esc(fechaLarga(dia))}</h2>`; }
+    html += `<article class="${p.ambito}">
+      <div class="meta">
+        <span class="et ${p.ambito}">${AMBITO[p.ambito]}</span>
+        <span class="et tipo">${esc(p.tipo)}</span>
+        <span>${esc(p.consejeria)}</span><span>·</span><span>BOJA nº ${esc(p.boletin)}</span>
+        ${p.bdns.length ? `<span>·</span><span>BDNS ${esc(p.bdns.join(", "))}</span>` : ""}
+      </div>
+      <p class="sumario">${resalta(p.sumario, q)}</p>
+      ${p.extracto ? `<details><summary>Fragmento del texto</summary><p>${resalta(p.extracto, q)}</p></details>` : ""}
+      <div class="enlaces">
+        ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Ver en el BOJA</a>` : ""}
+        ${p.pdf ? `<a href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF oficial</a>` : ""}
+      </div>
+    </article>`;
+  }
+  $("lista").innerHTML = html;
+}
+
+document.querySelectorAll("#ambitos .chip").forEach(b => b.addEventListener("click", () => {
+  estado.ambito = b.dataset.ambito;
+  document.querySelectorAll("#ambitos .chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  pinta();
+}));
+["q", "consejeria", "tipo", "periodo"].forEach(id => $(id).addEventListener("input", pinta));
+
+fetch("data.json", { cache: "no-store" })
+  .then(r => r.json())
+  .then(d => {
+    estado.datos = d.publicaciones || [];
+    if (d.actualizado) $("actualizado").textContent = "Actualizado: " +
+      new Date(d.actualizado).toLocaleString("es-ES", { dateStyle: "long", timeStyle: "short" });
+    opciones($("consejeria"), estado.datos.map(p => p.consejeria));
+    opciones($("tipo"), estado.datos.map(p => p.tipo));
+    cifras();
+    pinta();
+  })
+  .catch(() => { $("lista").innerHTML = `<p class="vacio">No se han podido cargar los datos.</p>`; });
+</script>
+</body>
+</html>

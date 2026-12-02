@@ -1,0 +1,66 @@
+name: Vigía BOJA
+
+on:
+  schedule:
+    # Todos los días a las 07:23 UTC (08:23 en invierno y 09:23 en verano, hora de Córdoba)
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Fecha inicial AAAA-MM-DD (vacío = desde la última consulta)"
+        required: false
+      hasta:
+        description: "Fecha final AAAA-MM-DD (vacío = hoy)"
+        required: false
+      sin_aviso:
+        description: "No abrir issue (para cargar histórico)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: vigia-boja
+  cancel-in-progress: false
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pruebas del filtro
+        run: python -m unittest discover tests
+
+      - name: Crear etiqueta boja si no existe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh label create boja --color 1f5f4a --description "Publicaciones del BOJA" 2>/dev/null || true
+
+      - name: Consultar BOJA
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DESDE: ${{ inputs.desde }}
+          HASTA: ${{ inputs.hasta }}
+          SIN_AVISO: ${{ inputs.sin_aviso }}
+        run: |
+          args=()
+          [ -n "$DESDE" ] && args+=(--desde "$DESDE")
+          [ -n "$HASTA" ] && args+=(--hasta "$HASTA")
+          [ "$SIN_AVISO" = "true" ] && args+=(--sin-aviso)
+          python vigia/boja.py "${args[@]}"
+
+      - name: Guardar histórico
+        run: |
+          git config user.name "vigia-boja[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json docs/feed.xml
+          git diff --cached --quiet || git commit -m "BOJA: actualización $(date -u +%F)"
+          git push
