@@ -21,6 +21,14 @@ ESPERADO = {  # id: (tipo, ámbito) o None si debe descartarse
     "disposition.2026.230.60": None,   # licitación
     "disposition.2026.230.70": ("Reintegro o notificación", "organo_cordoba"),
     "disposition.2026.230.71": ("Modificación o plazo", "andalucia"),
+    # Casos reales de noviembre de 2026
+    "disposition.2026.228.90": ("Reintegro o notificación", "otra_provincia"),
+    "disposition.2026.228.91": None,   # servicios mínimos de ayuda a domicilio
+    "disposition.2026.228.92": None,   # acción social del personal
+    "disposition.2026.228.93": ("Modificación o plazo", "andalucia"),
+    "disposition.2026.228.94": ("Resolución de concesión", "organo_cordoba"),
+    "disposition.2026.228.95": ("Convocatoria", "andalucia"),   # lista todas las provincias
+    "disposition.2026.228.96": ("Corrección de errores", "menciona_cordoba"),
 }
 
 
@@ -50,6 +58,7 @@ class TestClasifica(unittest.TestCase):
         titulo, cuerpo = boja.texto_issue(pubs, "https://x/")
         self.assertIn("de Córdoba", titulo)
         self.assertLess(cuerpo.index("Órgano en Córdoba"), cuerpo.index("Andalucía ("))
+        self.assertNotIn("Granada", cuerpo)   # otras provincias no van al aviso
 
 
 if __name__ == "__main__":

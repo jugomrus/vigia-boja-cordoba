@@ -89,15 +89,20 @@ RE_ORGANO_CORDOBA = re.compile(
     r"(delegacion territorial|delegacion provincial|direccion provincial|delegacion del gobierno)"
     r"[^.;]{0,300}?\b(en|de) cordoba\b")
 RE_CORDOBA = re.compile(r"\bcordoba\b")
+RE_OTRA_PROVINCIA = re.compile(r"\b(almeria|cadiz|granada|huelva|jaen|malaga|sevilla)\b")
+
+# Falsos positivos: contienen "ayuda" pero no son subvenciones
+RE_DESCARTE = re.compile(
+    r"ayuda a domicilio|servicios minimos|garantiza el funcionamiento|accion social|anticipo de nomina")
 
 TIPOS = [  # (etiqueta, expresión sobre el sumario). Gana la primera que encaja.
     ("Corrección de errores", re.compile(r"correccion de error")),
     ("Modificación o plazo", re.compile(
-        r"\bmodifica|ampli(a|acion)\b|amplia el plazo|prorroga|suspende|deja sin efecto|deroga")),
+        r"\bmodifica|\bampli(a|an|acion)\b|prorroga|suspende|deja sin efecto|deroga")),
     ("Reintegro o notificación", re.compile(
         r"reintegro|notific|requerimiento|perdida del derecho|sancion|actos administrativos")),
     ("Resolución de concesión", re.compile(
-        r"\bconceden?\b|\bresuelve|resolucion (definitiva|provisional)|propuesta (provisional|definitiva)"
+        r"\bconceden?\b|concedid|\bresuelve|resolucion (definitiva|provisional)|propuesta (provisional|definitiva)"
         r"|denega|desist|inadmi|relacion de (entidades|personas)|personas beneficiarias de")),
     ("Convocatoria", re.compile(r"convoca|extracto")),
     ("Bases reguladoras", re.compile(r"bases reguladoras")),
@@ -107,6 +112,7 @@ AMBITOS = {
     "organo_cordoba": "Órgano en Córdoba",
     "menciona_cordoba": "Menciona Córdoba",
     "andalucia": "Andalucía",
+    "otra_provincia": "Otra provincia",
 }
 
 
@@ -181,17 +187,23 @@ def clasifica(item: dict) -> dict | None:
 
     if not (RE_SUBV_SUMARIO.search(sumario_n) or RE_SUBV_CUERPO.search(cuerpo_n[:5000])):
         return None
+    if RE_DESCARTE.search(sumario_n):
+        return None
 
     if RE_ORGANO_CORDOBA.search(sumario_n):
         ambito = "organo_cordoba"
-    elif RE_CORDOBA.search(sumario_n) or RE_CORDOBA.search(cuerpo_n):
+    elif RE_CORDOBA.search(sumario_n):
         ambito = "menciona_cordoba"
+    elif RE_OTRA_PROVINCIA.search(sumario_n):
+        ambito = "otra_provincia"       # la dicta otra delegación o se limita a otra provincia
+    elif RE_CORDOBA.search(cuerpo_n) and not RE_OTRA_PROVINCIA.search(cuerpo_n):
+        ambito = "menciona_cordoba"     # el texto solo habla de Córdoba
     else:
         ambito = "andalucia"
 
     bdns = sorted(set(re.findall(r"BDNS[^0-9]{0,40}?(\d{5,7})", cuerpo, flags=re.I)))
     url_html, url_pdf = urls_de(item)
-    patron_frag = RE_CORDOBA if ambito != "andalucia" else RE_SUBV_CUERPO
+    patron_frag = RE_CORDOBA if ambito in ("organo_cordoba", "menciona_cordoba") else RE_SUBV_CUERPO
 
     return {
         "id": item.get("id"),
@@ -265,7 +277,8 @@ def carga_estado() -> dict:
     return {"actualizado": None, "ultima_fecha_consultada": None, "publicaciones": []}
 
 
-ORDEN_AMBITO = {"organo_cordoba": 0, "menciona_cordoba": 1, "andalucia": 2}
+ORDEN_AMBITO = {"organo_cordoba": 0, "menciona_cordoba": 1, "andalucia": 2, "otra_provincia": 3}
+DE_CORDOBA = ("organo_cordoba", "menciona_cordoba")
 
 
 def ordena(pubs: list[dict]) -> list[dict]:
@@ -305,7 +318,9 @@ def escribe_feed(estado: dict, url_web: str) -> None:
 # ------------------------------------------------------------------ avisos
 
 def texto_issue(nuevas: list[dict], url_web: str) -> tuple[str, str]:
-    n_cor = sum(p["ambito"] != "andalucia" for p in nuevas)
+    """Las publicaciones de otras provincias quedan en la web pero no en el aviso."""
+    nuevas = [p for p in nuevas if p["ambito"] != "otra_provincia"]
+    n_cor = sum(p["ambito"] in DE_CORDOBA for p in nuevas)
     fechas = sorted({p["fecha"] for p in nuevas})
     rango = fechas[0] if len(fechas) == 1 else f"{fechas[0]} a {fechas[-1]}"
     titulo = f"BOJA {rango}: {len(nuevas)} publicaciones de subvenciones"
@@ -314,6 +329,8 @@ def texto_issue(nuevas: list[dict], url_web: str) -> tuple[str, str]:
 
     lineas = [f"Publicaciones nuevas detectadas. Histórico completo y filtros: {url_web}", ""]
     for ambito, etiqueta in AMBITOS.items():
+        if ambito == "otra_provincia":
+            continue
         grupo = [p for p in nuevas if p["ambito"] == ambito]
         if not grupo:
             continue
@@ -403,13 +420,15 @@ def principal(argv: list[str] | None = None) -> int:
     guarda(estado)
     escribe_feed(estado, url_web)
 
-    n_cor = sum(p["ambito"] != "andalucia" for p in nuevas)
+    n_cor = sum(p["ambito"] in DE_CORDOBA for p in nuevas)
+    n_aviso = sum(p["ambito"] != "otra_provincia" for p in nuevas)
     linea = (f"Consultado {desde} → {hasta}: {len(disposiciones)} disposiciones, "
-             f"{len(relevantes)} de subvenciones, {len(nuevas)} nuevas ({n_cor} de Córdoba).")
+             f"{len(relevantes)} de subvenciones, {len(nuevas)} nuevas ({n_cor} de Córdoba, "
+             f"{len(nuevas) - n_aviso} de otras provincias).")
     print(linea)
     resumen_actions("### Vigía BOJA Córdoba\n\n" + linea)
 
-    if nuevas and not args.sin_aviso:
+    if n_aviso and not args.sin_aviso:
         abre_issue(*texto_issue(nuevas, url_web))
     return 0
 

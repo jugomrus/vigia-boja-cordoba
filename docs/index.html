@@ -49,11 +49,12 @@
     margin-bottom: 10px; border-left: 4px solid var(--and); }
   article.organo_cordoba { border-left-color: var(--cor); }
   article.menciona_cordoba { border-left-color: var(--men); }
+  article.otra_provincia { opacity: .8; }
   .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--suave); }
   .et { border-radius: 6px; padding: 1px 8px; font-weight: 600; font-size: 12px; }
   .et.organo_cordoba { background: var(--cor-bg); color: var(--cor); }
   .et.menciona_cordoba { background: var(--men-bg); color: var(--men); }
-  .et.andalucia { background: var(--and-bg); color: var(--and); }
+  .et.andalucia, .et.otra_provincia { background: var(--and-bg); color: var(--and); }
   .et.tipo { background: var(--acento-suave); color: var(--acento); }
   .sumario { margin: 8px 0 6px; }
   details { font-size: 13.5px; color: var(--suave); }
@@ -92,10 +93,11 @@
       </select>
     </div>
     <div class="fila" id="ambitos">
-      <button class="chip" data-ambito="" aria-pressed="true">Todo</button>
+      <button class="chip" data-ambito="" aria-pressed="true">Córdoba y Andalucía</button>
       <button class="chip" data-ambito="cordoba" aria-pressed="false">Solo Córdoba</button>
       <button class="chip" data-ambito="organo_cordoba" aria-pressed="false">Órgano en Córdoba</button>
-      <button class="chip" data-ambito="andalucia" aria-pressed="false">Resto de Andalucía</button>
+      <button class="chip" data-ambito="otra_provincia" aria-pressed="false">Otras provincias</button>
+      <button class="chip" data-ambito="todo" aria-pressed="false">Todo</button>
       <span class="contador" id="contador"></span>
     </div>
   </div>
@@ -106,11 +108,20 @@
 <footer class="envoltura">
   Datos: API de datos abiertos del BOJA (Junta de Andalucía). Clasificación automática por palabras clave:
   comprueba siempre el texto oficial. «Órgano en Córdoba» = la dicta una Delegación Territorial o Dirección
-  Provincial en Córdoba; «Menciona Córdoba» = la provincia aparece en el texto.
+  Provincial en Córdoba; «Menciona Córdoba» = la provincia aparece en el sumario o es la única citada en el texto;
+  «Otra provincia» = la dicta otra delegación o se limita a otra provincia (no se incluye en los avisos).
 </footer>
 
 <script>
-const AMBITO = { organo_cordoba: "Órgano en Córdoba", menciona_cordoba: "Menciona Córdoba", andalucia: "Andalucía" };
+const AMBITO = { organo_cordoba: "Órgano en Córdoba", menciona_cordoba: "Menciona Córdoba", andalucia: "Andalucía",
+  otra_provincia: "Otra provincia" };
+const esCordoba = p => p.ambito === "organo_cordoba" || p.ambito === "menciona_cordoba";
+function pasaAmbito(p, a) {
+  if (a === "todo") return true;
+  if (a === "") return p.ambito !== "otra_provincia";
+  if (a === "cordoba") return esCordoba(p);
+  return p.ambito === a;
+}
 const estado = { datos: [], ambito: "" };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -133,9 +144,9 @@ function opciones(sel, valores) {
 
 function cifras() {
   const d = estado.datos, desde7 = haceDias(7), desde30 = haceDias(30);
-  const cor = p => p.ambito !== "andalucia";
+  const cor = esCordoba;
   const items = [
-    [d.filter(p => p.fecha >= desde7).length, "en los últimos 7 días"],
+    [d.filter(p => p.fecha >= desde7 && p.ambito !== "otra_provincia").length, "en los últimos 7 días"],
     [d.filter(p => p.fecha >= desde30 && cor(p)).length, "de Córdoba en 30 días"],
     [d.filter(p => p.fecha >= desde30 && p.tipo === "Convocatoria").length, "convocatorias en 30 días"],
     [d.length, "en el histórico"],
@@ -151,7 +162,7 @@ function pinta() {
     (!desde || p.fecha >= desde) &&
     (!cons || p.consejeria === cons) &&
     (!tipo || p.tipo === tipo) &&
-    (!estado.ambito || (estado.ambito === "cordoba" ? p.ambito !== "andalucia" : p.ambito === estado.ambito)) &&
+    pasaAmbito(p, estado.ambito) &&
     (!q || sinTildes(p.sumario + " " + p.extracto + " " + p.bdns.join(" ") + " " + p.boletin).includes(q)));
 
   $("contador").textContent = `${filtradas.length} publicaciones`;
