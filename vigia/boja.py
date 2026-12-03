@@ -224,6 +224,10 @@ def clasifica(item: dict) -> dict | None:
 
 # ------------------------------------------------------------------- API
 
+class FinDePaginas(Exception):
+    """La API responde 400 al pedir una página que ya no existe."""
+
+
 def pide(params: list[tuple[str, str]], intentos: int = 4) -> dict:
     url = API + "?" + urllib.parse.urlencode(params)
     ultimo_error = None
@@ -235,6 +239,11 @@ def pide(params: list[tuple[str, str]], intentos: int = 4) -> dict:
             })
             with urllib.request.urlopen(req, timeout=90) as resp:
                 return json.load(resp)
+        except urllib.error.HTTPError as e:
+            if e.code == 400:
+                raise FinDePaginas(url) from e
+            ultimo_error = e
+            time.sleep(5 * (n + 1))
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
             ultimo_error = e
             time.sleep(5 * (n + 1))
@@ -246,11 +255,16 @@ def descarga(desde: dt.date, hasta: dt.date) -> list[dict]:
     vistos: dict[str, dict] = {}
     pagina, total = 0, None
     while True:
-        datos = pide([
-            ("order_by", "-"), ("mode", "DESC"), ("size", str(TAM_PAGINA)), ("page", str(pagina)),
-            ("date_from", desde.isoformat()), ("date_to", hasta.isoformat()), ("campos", "all"),
-        ])
-        total = datos.get("total_hits", total)
+        try:
+            datos = pide([
+                ("order_by", "-"), ("mode", "DESC"), ("size", str(TAM_PAGINA)), ("page", str(pagina)),
+                ("date_from", desde.isoformat()), ("date_to", hasta.isoformat()), ("campos", "all"),
+            ])
+        except FinDePaginas:
+            if pagina == 0:
+                raise RuntimeError("La API del BOJA rechaza la consulta (HTTP 400) desde la primera página")
+            break   # pasada la última página la API devuelve 400 en vez de una lista vacía
+        total = datos.get("total_hits", datos.get("total", total))
         resultados = datos.get("results") or []
         nuevos = 0
         for r in resultados:
