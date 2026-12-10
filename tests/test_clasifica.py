@@ -53,6 +53,12 @@ class TestClasifica(unittest.TestCase):
         self.assertEqual(POR_ID["disposition.2026.229.5"]["consejeria"],
                          "IA, Desarrollo Digital y Administración Pública")
 
+    def test_complementario(self):
+        self.assertEqual(boja.boletin_de("223601"), ("236 C1", "236/c01"))
+        self.assertEqual(boja.boletin_de("233"), ("233", "233"))
+        self.assertEqual(boja.urls_de({"id": "disposition.2026.223601.1"})[0],
+                         "https://www.juntadeandalucia.es/boja/2026/236/c01/1")
+
     def test_issue(self):
         pubs = [p for p in POR_ID.values() if p]
         titulo, cuerpo = boja.texto_issue(pubs, "https://x/")

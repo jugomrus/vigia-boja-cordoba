@@ -155,12 +155,25 @@ def fecha_iso(valor: str | None) -> str:
     return valor
 
 
+def boletin_de(numero: str) -> tuple[str, str]:
+    """Traduce el número de la API a (etiqueta, ruta web).
+
+    Los complementarios llegan codificados como 2NNNCC: 223601 = boletín 236, complementario 1.
+    """
+    numero = str(numero or "")
+    m = re.fullmatch(r"2(\d{3})(\d{2})", numero)
+    if m:
+        base, comp = int(m.group(1)), int(m.group(2))
+        return f"{base} C{comp}", f"{base}/c{comp:02d}"
+    return numero, numero
+
+
 def urls_de(item: dict) -> tuple[str, str]:
     url_html = ""
     partes = str(item.get("id", "")).split(".")
     if len(partes) == 4 and partes[0] == "disposition":
         _, anio, numero, orden = partes
-        url_html = f"https://www.juntadeandalucia.es/boja/{anio}/{numero}/{orden}"
+        url_html = f"https://www.juntadeandalucia.es/boja/{anio}/{boletin_de(numero)[1]}/{orden}"
     url_pdf = ""
     for pdf in item.get("pdf") or []:
         if isinstance(pdf, dict) and pdf.get("publicUrl"):
@@ -208,7 +221,7 @@ def clasifica(item: dict) -> dict | None:
     return {
         "id": item.get("id"),
         "fecha": fecha_iso(item.get("date") or item.get("dateUTC")),
-        "boletin": str(item.get("number") or ""),
+        "boletin": boletin_de(item.get("number") or str(item.get("id", "..")).split(".")[2])[0],
         "seccion": seccion,
         "tipo_boja": limpia_html(item.get("type")),
         "consejeria": consejeria,
