@@ -250,14 +250,17 @@ def pide(params: list[tuple[str, str]], intentos: int = 4) -> dict:
     raise RuntimeError(f"La API del BOJA no responde ({ultimo_error}). URL: {url}")
 
 
-def descarga(desde: dt.date, hasta: dt.date) -> list[dict]:
-    """Todas las disposiciones publicadas entre dos fechas (incluidas)."""
-    vistos: dict[str, dict] = {}
-    pagina, total = 0, None
+def _pagina_todo(desde: dt.date, hasta: dt.date, modo: str, vistos: dict[str, dict]) -> int | None:
+    """Recorre todas las páginas y añade a `vistos`. Devuelve el total que anuncia la API.
+
+    Se ordena por `id`, que es único: con campos que se repiten (o sin orden, «-») el
+    buscador del BOJA no mantiene el mismo orden entre páginas y se pierden disposiciones.
+    """
+    pagina, total, recibidos = 0, None, 0
     while True:
         try:
             datos = pide([
-                ("order_by", "-"), ("mode", "DESC"), ("size", str(TAM_PAGINA)), ("page", str(pagina)),
+                ("order_by", "id"), ("mode", modo), ("size", str(TAM_PAGINA)), ("page", str(pagina)),
                 ("date_from", desde.isoformat()), ("date_to", hasta.isoformat()), ("campos", "all"),
             ])
         except FinDePaginas:
@@ -266,17 +269,26 @@ def descarga(desde: dt.date, hasta: dt.date) -> list[dict]:
             break   # pasada la última página la API devuelve 400 en vez de una lista vacía
         total = datos.get("total_hits", datos.get("total", total))
         resultados = datos.get("results") or []
-        nuevos = 0
-        for r in resultados:
-            clave = str(r.get("id"))
-            if clave not in vistos:
-                vistos[clave] = r
-                nuevos += 1
-        if not resultados or nuevos == 0 or (total is not None and len(vistos) >= total):
+        if not resultados:
             break
+        for r in resultados:
+            vistos.setdefault(str(r.get("id")), r)
+        recibidos += len(resultados)
         pagina += 1
-        if pagina > 200:
-            raise RuntimeError("Demasiadas páginas: revisa el rango de fechas")
+        if (total is not None and recibidos >= total) or pagina > 200:
+            break
+    return total
+
+
+def descarga(desde: dt.date, hasta: dt.date) -> list[dict]:
+    """Todas las disposiciones publicadas entre dos fechas (incluidas)."""
+    vistos: dict[str, dict] = {}
+    total = _pagina_todo(desde, hasta, "ASC", vistos)
+    if total is not None and len(vistos) < total:
+        # Red de seguridad: segunda pasada en orden inverso y se combinan los resultados
+        print(f"Primera pasada incompleta ({len(vistos)} de {total}); se repite en orden inverso",
+              file=sys.stderr)
+        _pagina_todo(desde, hasta, "DESC", vistos)
     if total is not None and len(vistos) < total:
         print(f"Aviso: la API anuncia {total} disposiciones y se han descargado {len(vistos)}",
               file=sys.stderr)
