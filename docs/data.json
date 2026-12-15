@@ -1,7 +1,39 @@
 {
- "actualizado": "2026-12-14T23:02+01:00",
- "ultima_fecha_consultada": "2026-12-14",
+ "actualizado": "2026-12-15T06:01+01:00",
+ "ultima_fecha_consultada": "2026-12-15",
  "publicaciones": [
+  {
+   "id": "disposition.2026.240.6",
+   "fecha": "2026-12-15",
+   "boletin": "240",
+   "seccion": "1. Disposiciones generales",
+   "tipo_boja": "Extractos",
+   "consejeria": "Empleo, Empresa y Trabajo Autónomo",
+   "tipo": "Convocatoria",
+   "ambito": "andalucia",
+   "sumario": "Extracto de la Resolución de 4 de diciembre de 2026, del Instituto Andaluz de Prevención de Riesgos Laborales, por la que se convocan para el ejercicio 2026 las subvenciones para acciones de formación en materia de prevención de riesgos laborales y fomento de la cultura preventiva, reguladas en la Orden de 14 de febrero de 2022, por la que se aprueban las bases reguladoras para la concesión de subvenciones en régimen de concurrencia competitiva, para proyectos de formación, asistencia técnica e información en materia de prevención de riesgos laborales y cultura preventiva.",
+   "extracto": "BDNS: 947037. De conformidad con lo previsto en los artículos 17.3.b) y 20.8.a) de la Ley 38/2003, de 17 de noviembre, General de Subvenciones, se publica el extracto de la convocatoria cuyo texto completo puede consultarse…",
+   "bdns": [
+    "947037"
+   ],
+   "url": "https://www.juntadeandalucia.es/boja/2026/240/6",
+   "pdf": "https://juntadeandalucia.es/eboja/2026/240/BOJA26-240-00003-16418-01_00347643.pdf"
+  },
+  {
+   "id": "disposition.2026.240.5",
+   "fecha": "2026-12-15",
+   "boletin": "240",
+   "seccion": "1. Disposiciones generales",
+   "tipo_boja": "Resoluciones",
+   "consejeria": "Empleo, Empresa y Trabajo Autónomo",
+   "tipo": "Convocatoria",
+   "ambito": "andalucia",
+   "sumario": "Resolución de 4 de diciembre de 2026, del Instituto Andaluz de Prevención de Riesgos Laborales, por la que se convocan para el ejercicio 2026 las subvenciones para acciones de formación en materia de prevención de riesgos laborales que fomenten el impulso de la cultura preventiva, reguladas en la Orden de 14 de febrero de 2022, por la que se aprueban las bases reguladoras para la concesión de subvenciones en régimen de concurrencia competitiva para proyectos de formación, asistencia técnica e información en materia de prevención de riesgos laborales y cultura preventiva.",
+   "extracto": "Mediante Orden de la Consejería de Empleo, Formación y Trabajo Autónomo, de 14 de febrero de 2022, se aprueban las bases reguladoras para la concesión de subvenciones en régimen de concurrencia competitiva para proyectos de formación, asistencia técnica e información en materia de prevención de riesgos laborales y cultura preventiva. Esta disposición se publicó en el Boletín Ofi…",
+   "bdns": [],
+   "url": "https://www.juntadeandalucia.es/boja/2026/240/5",
+   "pdf": "https://juntadeandalucia.es/eboja/2026/240/BOJA26-240-00032-16417-01_00347642.pdf"
+  },
   {
    "id": "disposition.2026.223901.2",
    "fecha": "2026-12-14",
