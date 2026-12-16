@@ -1,7 +1,39 @@
 {
- "actualizado": "2026-12-15T06:01+01:00",
- "ultima_fecha_consultada": "2026-12-15",
+ "actualizado": "2026-12-16T01:57+01:00",
+ "ultima_fecha_consultada": "2026-12-16",
  "publicaciones": [
+  {
+   "id": "disposition.2026.241.4",
+   "fecha": "2026-12-16",
+   "boletin": "241",
+   "seccion": "1. Disposiciones generales",
+   "tipo_boja": "Extractos",
+   "consejeria": "Empleo, Empresa y Trabajo Autónomo",
+   "tipo": "Convocatoria",
+   "ambito": "andalucia",
+   "sumario": "Extracto de la Resolución de 4 de diciembre de 2026, del Instituto Andaluz de Prevención de Riesgos Laborales, por la que se convocan, para el ejercicio 2026, las subvenciones reguladas en la Orden de 23 de noviembre de 2021, por la que se aprueban las bases reguladoras para la concesión de subvenciones en régimen de concurrencia competitiva para proyectos de investigación innovadores en materia de prevención de riesgos laborales.",
+   "extracto": "BDNS: 947050. De conformidad con lo previsto en los artículos 17.3.b) y 20.8.a) de la Ley 38/2003, de 17 de noviembre, General de Subvenciones, se publica el extracto de la convocatoria cuyo texto completo puede consultarse…",
+   "bdns": [
+    "947050"
+   ],
+   "url": "https://www.juntadeandalucia.es/boja/2026/241/4",
+   "pdf": "https://juntadeandalucia.es/eboja/2026/241/BOJA26-241-00003-16422-01_00347647.pdf"
+  },
+  {
+   "id": "disposition.2026.241.3",
+   "fecha": "2026-12-16",
+   "boletin": "241",
+   "seccion": "1. Disposiciones generales",
+   "tipo_boja": "Resoluciones",
+   "consejeria": "Empleo, Empresa y Trabajo Autónomo",
+   "tipo": "Convocatoria",
+   "ambito": "andalucia",
+   "sumario": "Resolución de 4 de diciembre de 2026, del Instituto Andaluz de Prevención de Riesgos Laborales, por la que se convocan, para el ejercicio 2026, las subvenciones reguladas en la Orden de 23 de noviembre de 2021, por la que se aprueban las bases reguladoras para la concesión de subvenciones en régimen de concurrencia competitiva para proyectos de investigación innovadores en materia de prevención de riesgos laborales.",
+   "extracto": "Mediante Orden de la Consejería de Empleo, Formación y Trabajo Autónomo, de 23 de noviembre de 2021 y su corrección de errores, se aprueban las bases reguladoras para la concesión de subvenciones en régimen de concurrencia competitiva, para proyectos de investigación innovadores en materia de prevención de riesgos laborales, (BOJA núm 229, de 29 de noviembre de 2021 y BOJA núm 242, de 20 de diciembre de 202…",
+   "bdns": [],
+   "url": "https://www.juntadeandalucia.es/boja/2026/241/3",
+   "pdf": "https://juntadeandalucia.es/eboja/2026/241/BOJA26-241-00035-16420-01_00347645.pdf"
+  },
   {
    "id": "disposition.2026.240.6",
    "fecha": "2026-12-15",
