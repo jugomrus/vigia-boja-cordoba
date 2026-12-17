@@ -1,7 +1,39 @@
 {
- "actualizado": "2026-12-16T16:52+01:00",
- "ultima_fecha_consultada": "2026-12-16",
+ "actualizado": "2026-12-17T06:00+01:00",
+ "ultima_fecha_consultada": "2026-12-17",
  "publicaciones": [
+  {
+   "id": "disposition.2026.242.4",
+   "fecha": "2026-12-17",
+   "boletin": "242",
+   "seccion": "1. Disposiciones generales",
+   "tipo_boja": "Extractos",
+   "consejeria": "Empleo, Empresa y Trabajo Autónomo",
+   "tipo": "Modificación o plazo",
+   "ambito": "andalucia",
+   "sumario": "Modificación del Extracto de la Resolución de 9 de abril de 2026, de la Dirección General de Incentivos para el Empleo y Competitividad Empresarial, por la que se convoca para el año 2026 la concesión de las subvenciones reguladas en la Orden de 21 de junio de 2024, por la que se aprueban las bases reguladoras para la concesión de subvenciones públicas, en régimen de concurrencia no competitiva, para el fomento del empleo de personas con discapacidad en centros especiales de empleo y en el mercado ordinario de trabajo.",
+   "extracto": "BDNS: 897805 a 897813 y 897791. En virtud de la Resolución de la Dirección General de Incentivos para el Empleo, mediante la que se modifica la Resolución de 9 de abril de 2026, de la Dirección General de Incentivos para el…",
+   "bdns": [
+    "897805"
+   ],
+   "url": "https://www.juntadeandalucia.es/boja/2026/242/4",
+   "pdf": "https://juntadeandalucia.es/eboja/2026/242/BOJA26-242-00002-16560-01_00347785.pdf"
+  },
+  {
+   "id": "disposition.2026.242.3",
+   "fecha": "2026-12-17",
+   "boletin": "242",
+   "seccion": "1. Disposiciones generales",
+   "tipo_boja": "Resoluciones",
+   "consejeria": "Empleo, Empresa y Trabajo Autónomo",
+   "tipo": "Modificación o plazo",
+   "ambito": "andalucia",
+   "sumario": "Resolución de 10 de diciembre de 2026, de la Dirección General de Incentivos para el Empleo, mediante la que se modifica la Resolución de 9 de abril de 2026, por la que se convoca para el año 2026 la concesión de las subvenciones reguladas en la Orden de 21 de junio de 2024, por la que se aprueban las bases reguladoras para la concesión de subvenciones públicas, en régimen de concurrencia no competitiva, para el fomento del empleo de personas con discapacidad en centros especiales de empleo y en el mercado ordinario de trabajo.",
+   "extracto": "ANTECEDENTES DE HECHO Primero. Por Orden de 21 de junio de 2024, se aprueban las bases reguladoras para la concesión de subvenciones públicas, en régimen de concurrencia no competitiva, para el fomento del empleo de personas con discapacidad en centros especiales de empleo y en el mercado ordinario de trabajo (BOJA núm. 124, de 27 de junio). Med…",
+   "bdns": [],
+   "url": "https://www.juntadeandalucia.es/boja/2026/242/3",
+   "pdf": "https://juntadeandalucia.es/eboja/2026/242/BOJA26-242-00004-16559-01_00347784.pdf"
+  },
   {
    "id": "disposition.2026.241.4",
    "fecha": "2026-12-16",
