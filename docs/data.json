@@ -1,7 +1,37 @@
 {
- "actualizado": "2026-12-22T06:01+01:00",
- "ultima_fecha_consultada": "2026-12-22",
+ "actualizado": "2026-12-23T06:00+01:00",
+ "ultima_fecha_consultada": "2026-12-23",
  "publicaciones": [
+  {
+   "id": "disposition.2026.246.10",
+   "fecha": "2026-12-23",
+   "boletin": "246",
+   "seccion": "1. Disposiciones generales",
+   "tipo_boja": "Resoluciones",
+   "consejeria": "Empleo, Empresa y Trabajo Autónomo",
+   "tipo": "Modificación o plazo",
+   "ambito": "menciona_cordoba",
+   "sumario": "Resolución de 18 de diciembre de 2026, de la Dirección General de Formación en el ámbito laboral, por la que se modifica la Resolución de 4 de agosto de 2025, de la Dirección General de Formación Profesional para el Empleo, por la que se convoca para el año 2025 la concesión de subvenciones públicas regladas, en régimen de concurrencia competitiva, destinadas a la financiación de la oferta formativa de Formación Profesional para el Empleo relacionada con la Base Logística del Ejército de Tierra (BLET), dirigida a personas trabajadoras desempleadas en la provincia de Córdoba.",
+   "extracto": "…stinadas a la financiación de la oferta formativa de Formación Profesional para el Empleo relacionada con la Base Logística del Ejército de Tierra (BLET), dirigida a personas trabajadoras desempleadas en la provincia de Córdoba. Las resoluciones de concesión de esta convocatoria, por parte del órgano competente, se aprobaron y publicaron el 26 de diciembre de 2025. Según el Acuerdo de 20 de enero de 2026, de la Dirección General de Formación P…",
+   "bdns": [],
+   "url": "https://www.juntadeandalucia.es/boja/2026/246/10",
+   "pdf": "https://juntadeandalucia.es/eboja/2026/246/BOJA26-246-00002-16992-01_00348217.pdf"
+  },
+  {
+   "id": "disposition.2026.246.9",
+   "fecha": "2026-12-23",
+   "boletin": "246",
+   "seccion": "1. Disposiciones generales",
+   "tipo_boja": "Resoluciones",
+   "consejeria": "Empleo, Empresa y Trabajo Autónomo",
+   "tipo": "Modificación o plazo",
+   "ambito": "otra_provincia",
+   "sumario": "Resolución de 18 de diciembre de 2026, de la Dirección General de Formación en el ámbito laboral, por la que se modifica la Resolución de 4 de agosto de 2025, de la Dirección General de Formación Profesional para el Empleo, por la que se convoca para el año 2025 la concesión de subvenciones públicas regladas, en régimen de concurrencia competitiva, destinadas a la financiación de la oferta formativa de Formación Profesional para el Empleo en el sector Aeroespacial, dirigida a personas trabajadoras ocupadas y desempleadas en las provincias de Cádiz, Málaga y Sevilla.",
+   "extracto": "En el Boletín Oficial de la Junta de Andalucía (BOJA, en adelante) número 214, de 8 de noviembre de 2023, se publicó la Orden de 3 de noviembre de 2023, por la que se aprueban las bases reguladoras de concesión de subvenciones públicas, en régimen de concurrencia competitiva, en materia de Formación Profesional para el Empleo en las modalidades de formación de oferta dirigida prioritariamente a personas trabajadoras desempleadas y a pers…",
+   "bdns": [],
+   "url": "https://www.juntadeandalucia.es/boja/2026/246/9",
+   "pdf": "https://juntadeandalucia.es/eboja/2026/246/BOJA26-246-00002-16991-01_00348216.pdf"
+  },
   {
    "id": "disposition.2026.242.4",
    "fecha": "2026-12-17",
